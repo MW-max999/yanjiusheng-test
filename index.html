@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>研究牲人格测试｜20 题生成你的研究牲身份档案</title>
+<meta name="description" content="研究生趣味人格测试：20 道送命题，12 型生存图鉴 + 3 款隐藏物种，生成专属研究牲身份档案与详细人格解析。">
+<!--
+  ═══════════════════════════════════════════════════════════════
+  商品交付版 · 卖家备忘（HTML 注释，不会显示在页面上）
+  1. 在线单页，打开链接即可；无需安装、无账号体系。
+  2. 全程无外链、无跳转、无联系方式，答案只存在当前页面内存里。
+  3. 合规红线：禁止在本页任何位置添加任何站外联系方式或跳转入口。
+  4. 页面文案统一使用趣味测试 / 图鉴 / 身份鉴定口径。
+  5. 内容与计分逻辑同 index.html，改题目请同步改那一版再重新导出。
+  ═══════════════════════════════════════════════════════════════
+-->
+<style>
+  :root{
+    --bg:#f4f3ef;          /* 象牙灰底 */
+    --surface:#ffffff;     /* 卡片 */
+    --ink:#1c211f;         /* 主文字 */
+    --ink2:#4b534e;        /* 正文 */
+    --muted:#8a918c;       /* 弱化文字 */
+    --faint:#aeb5b0;       /* 更弱 */
+    --line:#e4e5df;        /* 细分割线 */
+    --accent:#2f5148;      /* 深松绿 */
+    --accent-d:#223d36;
+    --soft:#eef3f0;        /* 强调浅底 */
+    --gold:#9c8154;        /* 低饱和金 */
+    --shadow:0 1px 2px rgba(24,36,30,.03), 0 14px 34px rgba(24,36,30,.045);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{min-height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    background-image:radial-gradient(900px 620px at 50% -180px,#fbfaf7 0%,rgba(251,250,247,0) 72%);
+    background-attachment:fixed;
+    display:flex;justify-content:center;padding:26px 16px 44px;position:relative;
+  }
+  .app{width:100%;max-width:480px;position:relative;z-index:1}
+
+  /* 顶部标识 */
+  .brand{display:flex;align-items:center;justify-content:space-between;
+    font-size:11px;font-weight:600;color:var(--muted);letter-spacing:2.4px;
+    margin-bottom:18px;padding:0 3px}
+  .brand .mark{color:var(--accent);font-weight:700;letter-spacing:3px}
+  .brand .badge{font-size:10px;letter-spacing:1.4px;color:var(--gold);border:1px solid #ded8ca;
+    padding:3px 8px;border-radius:3px}
+
+  /* 卡片 */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:30px 26px;box-shadow:var(--shadow);margin-bottom:16px;
+    animation:rise .42s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* 首页 */
+  .eyebrow{font-size:10px;letter-spacing:3.4px;color:var(--gold);font-weight:600;
+    text-align:center;margin-bottom:14px}
+  h1{font-size:26px;text-align:center;color:var(--ink);font-weight:600;
+    letter-spacing:3px;line-height:1.4}
+  .rule{width:28px;height:1px;background:var(--gold);margin:20px auto}
+  .sub{text-align:center;color:var(--muted);font-size:13px;line-height:2;letter-spacing:.3px}
+  .stat{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
+  .chip{background:var(--soft);color:var(--accent);font-size:11px;font-weight:600;
+    padding:6px 11px;border-radius:3px;letter-spacing:.5px}
+  .btn{display:block;width:100%;border:1px solid var(--accent);border-radius:6px;
+    padding:14px 16px;font-size:14px;font-weight:600;color:#fff;cursor:pointer;
+    letter-spacing:1.5px;background:var(--accent);margin-top:20px;
+    transition:background .18s,transform .16s}
+  .btn:hover{background:var(--accent-d)}
+  .btn:active{transform:scale(.99)}
+  .btn.ghost{background:transparent;color:var(--accent);border-color:var(--line)}
+  .btn.ghost:hover{background:var(--soft)}
+  .btn.small{font-size:13px;padding:12px}
+  .btn.ready{background:var(--accent-d)}
+  .dis{font-size:11px;color:var(--faint);text-align:center;margin-top:15px;line-height:1.9;letter-spacing:.4px}
+
+  /* 进度 */
+  .prog-wrap{margin:0 0 22px}
+  .prog-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;
+    color:var(--muted);font-weight:600;letter-spacing:1px;margin-bottom:10px}
+  .prog-top b{color:var(--accent);font-size:13px;font-weight:700}
+  .progress{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+  .bar{height:100%;width:0;border-radius:2px;background:var(--accent);
+    transition:width .38s cubic-bezier(.3,.8,.3,1)}
+  .q{font-size:18px;font-weight:600;margin-bottom:20px;line-height:1.65;letter-spacing:.4px}
+  .q .qno{display:inline-block;font-size:10px;color:var(--gold);letter-spacing:1.2px;
+    margin-right:10px;vertical-align:middle;font-weight:700}
+  .opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+    background:transparent;border:1px solid var(--line);border-radius:7px;
+    padding:13px 15px;margin-bottom:9px;font-size:14px;line-height:1.6;cursor:pointer;
+    color:var(--ink2);transition:.18s;font-family:inherit;
+    animation:optIn .34s ease both}
+  .opt:nth-child(1){animation-delay:.02s}
+  .opt:nth-child(2){animation-delay:.06s}
+  .opt:nth-child(3){animation-delay:.1s}
+  .opt:nth-child(4){animation-delay:.14s}
+  @keyframes optIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .opt:hover{border-color:#b9c7c0;background:#fbfcfa}
+  .opt:active{transform:scale(.995)}
+  .opt .dot{flex:0 0 15px;width:15px;height:15px;border-radius:50%;border:1px solid #b9c1bc;
+    margin-top:4px;position:relative;transition:.18s}
+  .opt.sel{border-color:var(--accent);background:var(--soft);color:var(--ink);font-weight:600}
+  .opt.sel .dot{border-color:var(--accent);background:var(--accent)}
+  .opt.sel .dot::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:#fff}
+  .nav{display:flex;gap:9px;margin-top:10px}
+  .nav .btn{margin-top:0;flex:1}
+  .nav .btn.ghost{flex:0 0 34%}
+  .tip-line{text-align:center;font-size:11px;color:var(--faint);margin-top:14px;letter-spacing:.4px}
+
+  /* 生成过场：保留仪式感，视觉克制 */
+  .analyze{text-align:center;padding:44px 26px}
+  .ana-mark{width:42px;height:42px;margin:0 auto 22px;border:1px solid var(--line);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:700;color:var(--accent);letter-spacing:1px;
+    animation:breathe 2s ease-in-out infinite}
+  @keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(47,81,72,.08)}50%{box-shadow:0 0 0 12px rgba(47,81,72,0)}}
+  .ana-t{font-size:15px;color:var(--ink);margin-bottom:24px;font-weight:600;letter-spacing:1.5px}
+  .ana-steps{text-align:left;display:inline-block;margin-bottom:26px}
+  .ana-step{font-size:12.5px;color:var(--faint);line-height:2.35;letter-spacing:.6px;
+    opacity:0;animation:stepIn .4s ease forwards}
+  .ana-step.s1{animation-delay:.15s}.ana-step.s2{animation-delay:.65s}.ana-step.s3{animation-delay:1.15s}
+  @keyframes stepIn{to{opacity:1;color:var(--accent)}}
+  .ana-bar{height:2px}
+
+  /* 结果页 */
+  .res-head{text-align:center;padding:4px 0 0}
+  .res-eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:600;margin-bottom:16px}
+  .res-name{font-size:24px;font-weight:600;color:var(--ink);letter-spacing:2px;line-height:1.5}
+  .res-tag{display:table;margin:12px auto 0;color:var(--accent);font-size:12px;
+    padding:5px 0;border-bottom:1px solid var(--line);letter-spacing:1px;font-weight:600}
+  .quote{font-size:14px;line-height:2;color:var(--ink2);text-align:center;
+    margin:24px 0 4px;padding:0 6px;letter-spacing:.5px}
+  .meta-row{display:flex;justify-content:center;gap:0;margin:24px 0 6px;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .meta{flex:1;padding:14px 4px;text-align:center}
+  .meta + .meta{border-left:1px solid var(--line)}
+  .meta .k{font-size:10px;color:var(--muted);letter-spacing:1.2px;font-weight:600}
+  .meta .v{font-size:13px;color:var(--accent);font-weight:700;margin-top:6px;letter-spacing:.5px}
+
+  /* 详细解析 */
+  .analysis{margin-top:26px}
+  .an-block{padding:18px 0;border-bottom:1px solid var(--line)}
+  .an-block:last-child{border-bottom:none}
+  .an-label{font-size:10.5px;color:var(--gold);letter-spacing:2.6px;font-weight:700;
+    margin-bottom:10px}
+  .an-text{font-size:13.5px;line-height:2.05;color:var(--ink2);letter-spacing:.3px}
+  .strengths{list-style:none;display:grid;gap:8px}
+  .strengths li{font-size:13.5px;line-height:1.8;color:var(--ink2);padding-left:16px;position:relative}
+  .strengths li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:1px;background:var(--accent)}
+  .highlight{background:var(--soft);border-left:2px solid var(--accent);padding:12px 14px;
+    border-radius:0 4px 4px 0}
+
+  /* 维度 */
+  .dims-block{margin-top:26px;padding:22px 18px;background:#fafaf8;border:1px solid var(--line);border-radius:8px}
+  .dims-title{font-size:10.5px;color:var(--gold);letter-spacing:2.6px;font-weight:700;margin-bottom:20px}
+  .dim{margin-bottom:16px}
+  .dim:last-child{margin-bottom:0}
+  .dim .lab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:8px;letter-spacing:.6px}
+  .dim .lab b{color:var(--accent);font-size:12px;font-weight:700}
+  .dim .track{height:3px;background:var(--line);border-radius:2px;position:relative;overflow:hidden}
+  .dim .fill{height:100%;width:0;border-radius:2px;transition:width 1s cubic-bezier(.2,.8,.25,1);background:var(--accent)}
+  .dim .ends{display:flex;justify-content:space-between;font-size:10px;color:var(--faint);margin-top:7px;letter-spacing:.4px}
+
+  .runner{margin-top:22px;padding:16px 18px;border:1px solid var(--line);border-radius:7px;
+    font-size:12.5px;line-height:2;color:var(--ink2);letter-spacing:.3px}
+  .runner b{color:var(--accent);font-weight:700}
+  .extra{margin-top:10px;padding:14px 16px;background:var(--soft);border-radius:5px;
+    font-size:12.5px;line-height:2;color:var(--accent-d);letter-spacing:.3px}
+  .extra b{font-weight:700}
+
+  /* 图鉴 */
+  .atlas{display:none;margin-top:22px;border-top:1px solid var(--line);padding-top:22px}
+  .atlas.open{display:block;animation:rise .35s ease both}
+  .atlas h3{font-size:11px;color:var(--gold);text-align:center;margin-bottom:16px;font-weight:700;letter-spacing:2.4px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .cell{background:#fbfbfa;border:1px solid var(--line);border-radius:6px;
+    padding:12px 5px;text-align:center;transition:.15s}
+  .cell .e{font-size:21px;line-height:1.2;filter:grayscale(.25)}
+  .cell .n{font-size:10.5px;font-weight:600;color:var(--ink2);margin-top:7px;line-height:1.4}
+  .cell .t{font-size:9px;color:var(--faint);margin-top:3px;letter-spacing:.4px}
+  .cell.me{border-color:var(--accent);background:var(--soft)}
+  .cell.me .n{color:var(--accent);font-weight:700}
+  .cell.locked{opacity:.55}
+
+  .foot{text-align:center;color:var(--faint);font-size:11px;margin-top:20px;line-height:1.9;letter-spacing:.5px}
+
+  .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+    background:#1c211f;color:#fff;font-size:12px;font-weight:600;letter-spacing:.8px;
+    padding:11px 20px;border-radius:4px;opacity:0;pointer-events:none;
+    transition:.28s;z-index:99}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 商品版：可截图的身份鉴定报告 + 站内晒图引导 */
+  .sharecard{border:1px solid var(--line);border-radius:8px;padding:22px 18px 18px;
+    margin-bottom:8px;background:#fafaf8}
+  .sc-brand{text-align:center;font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:700;margin-bottom:18px}
+  .sc-no{text-align:center;font-size:10px;letter-spacing:1.5px;color:var(--muted);
+    margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+  .offline{background:var(--soft);border-radius:5px;padding:10px 12px;margin-top:14px;
+    font-size:11px;color:var(--accent);line-height:1.8;text-align:center;letter-spacing:.3px}
+  .share-tip{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-top:20px}
+  .share-tip .st-t{font-size:10.5px;color:var(--gold);letter-spacing:2px;font-weight:700;margin-bottom:8px}
+  .share-tip .st-c{font-size:12.5px;line-height:2;color:var(--ink2)}
+  .share-tip b{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand">
+    <span class="mark">研究牲人格图鉴</span>
+    <span class="badge">ATLAS / 01</span>
+  </div>
+  <div id="app"></div>
+  <div class="foot">趣味测试 · 结果仅供娱乐，请勿对号入座过度认真</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   数据层：4 维度 / 12 主型 + 3 隐藏款 / 20 题
+   ========================================================= */
+
+// 维度顺序：[卷度, 内耗, 独立, 务实]，0~100
+const DIMS = [
+  {name:'卷度', lo:'节能模式', hi:'自带发电机'},
+  {name:'内耗', lo:'钝感力',   hi:'高敏体质'},
+  {name:'独立', lo:'师门依附', hi:'野生独行'},
+  {name:'务实', lo:'学术理想', hi:'现实上岸'}
+];
+
+const TYPES = {
+  yongdongji:{e:'🏃', n:'永动机·卷王型', tag:'导师嫡系 / 自带发电机', lv:'少数派',
+    quote:'组会前夜那盏灯是你点的，导师的 KPI 是你扛的。',
+    core:'把实验室当家、把进度条当命的人。你不是在卷，你只是把自己的正常节奏活成了别人的上限。',
+    fea:'每天最早到、最晚走，组会 PPT 永远提前一版。不是被催着跑，是自己给自己设 KPI。别人眼里的「卷」，在你这里只是「正常节奏」。课题组的进度基准线，常常是你一个人抬起来的。你不爱解释这一点，因为解释起来像在炫耀。',
+    scene:'周五晚上十一点，群里有人问「明天组会谁来」。你回了一句「数据我已经更新好了」，然后合上电脑。周六早上八点，你又出现在工位上，像什么都没发生过。',
+    strengths:['极高的执行稳定性，交出去的东西不用返工','对进度有本能的敏感度，关键节点从不掉链子','长期高强度下仍能保持输出质量'],
+    blindspot:'长时间高负荷运转没有缓冲。一旦环境突然停摆——生病、导师出差、实验空窗——你反而会陷入「我不知道该怎么休息」的失重感，甚至比忙的时候更焦虑。',
+    advice:'你的问题从来不是不够努力，而是不允许自己不努力。刻意排一个「零产出」的下午，不是偷懒，是让这套系统能跑完这三年。课题组不会因为一个下午就塌掉。',
+    lab:'导师最放心的人，也最容易被默认分配更多活。学会在「能扛」和「该扛」之间画一条线，别让靠谱变成被无限加码的理由。',
+    future:'高产期的履历会很漂亮，但面试时更该讲的是「如何持续产出」的方法论，而不是通宵时长。后者听起来像牺牲，前者才叫能力。',
+    dims:[95,55,70,58]},
+
+  jiuhuoche:{e:'🧯', n:'救火员·DDL 型', tag:'极限操作 / 临门一脚', lv:'常见款',
+    quote:'DDL 不是 deadline，是启动按钮。',
+    core:'不到最后一刻绝不启动，但每一次都刚好赶上。你的拖延不是失控，是一种对压力的精确调度。',
+    fea:'平时看起来像在待机，实际上大脑一直在后台编译。DDL 前十二小时突然进入超频状态，心跳和进度条同步飙升，然后卡着点交出一份质量还不错的东西。这种能力很爽，也很危险——你赌的是每一次都没意外。',
+    scene:'截止前两小时，你终于打开文档。同门在群里问「写完了吗」，你回「还差结论」。四十七分钟后，你点了提交，附带一句「赶上了」，然后关掉手机睡到中午。',
+    strengths:['极限压力下的爆发力，越紧越出活','对时间剩余量有精准直觉，不会真的误点','不会被前置焦虑拖垮，心态比别人轻松'],
+    blindspot:'把所有任务压到同一时段，一次意外——电脑崩了、数据丢了、导师临时加活——就会连锁崩盘。长期累积的睡眠债，也会在答辩前集中找上门。',
+    advice:'把你擅长的「假 DDL」提前布置下去：把大任务拆成三个自己设的截止点。救火员也能准时下班，而且交出来的东西会更稳。',
+    lab:'同门眼里「稳得住」的人，但别让导师把你的爆发力误读成「还有余量」。适当让他看到你的过程，而不只是结果。',
+    future:'工作后的 DDL 更密、更不讲情面，也更难靠一晚上补完。趁早把爆发力改造成稳定输出，这是你从学生到职场人最关键的一次升级。',
+    dims:[58,76,55,66]},
+
+  shoucangjia:{e:'📥', n:'收藏家·囤积型', tag:'知网 999+ / 已读 0.9 篇', lv:'常见款',
+    quote:'收藏即学会，下载即读过，综述写于明年。',
+    core:'知识仓库的守门人，也是自己仓库的陌生人。你拥有整个领域，唯独还没开始读。',
+    fea:'Zotero 里几千篇文献，文件夹分得比谁都细，真正精读完的屈指可数。收藏的那一秒会带来一种「已经掌握」的错觉，于是学习被永远推迟到明天。精神上极其富足，进度上极其清贫。你不是不爱学习，你只是太爱「准备学习」这件事。',
+    scene:'深夜刷到一篇综述，读完摘要觉得「太有用了」，果断收藏。关掉页面想了想，又去收藏了三篇「相关阅读」。然后一篇也没有打开第二遍。',
+    strengths:['信息检索和归档能力强，知道领域里在发生什么','视野开阔，需要某个资料时往往第一个找到','建立知识体系的能力被严重低估'],
+    blindspot:'把「拥有信息」当成「处理信息」。资料越多，启动成本越高，最后连从哪一篇开始都要纠结半小时。收藏夹从工具变成了心理安慰。',
+    advice:'这周只做一件事——随便挑一篇，从头读到尾，读完写三行笔记。三行就够。囤积给不了安全感，真正读进去的那些才会变成你的东西。',
+    lab:'组里的「资料库」角色，很受欢迎。但要小心变成只会转发链接的那个人——转发不产生观点，观点才产生存在感。',
+    future:'信息优势在开题阶段很值钱，到了写论文阶段必须转化成判断力。否则它只是一个很大的、很整齐的、没被打开的硬盘。',
+    dims:[38,58,60,42]},
+
+  toumingren:{e:'🫥', n:'透明人·隐身型', tag:'群里查无此人 / 毕业材料却全交齐', lv:'少数派',
+    quote:'组会我到了，但好像也没到。',
+    core:'存在感极低，交付率极高。你用最少的社交成本，把该做的事一件不落地做完。',
+    fea:'不抢话、不站队、不制造麻烦，群里几乎查无此人。可到了交材料的时候，永远按时、格式正确、一个不漏。低风险的生存策略被你执行到近乎艺术——你从不成为问题，也从不成为答案。',
+    scene:'组会讨论热烈，你坐在角落记笔记，全程只说了两句「嗯」和「好的」。散会后导师问「我的那份材料呢」，你从文件夹里抽出来，页码都对。',
+    strengths:['稳定的交付能力，答应的事不会忘','极低的人际摩擦，几乎不会卷入冲突','专注力完整，不容易被群体情绪带跑'],
+    blindspot:'长期隐身会让贡献被系统性忽略。评奖、推荐、机会分配的时候，没人想起你——不是因为你做得不好，而是因为没人记得你做过。低调是保护色，不是隐身衣。',
+    advice:'至少让导师记住你一次。组会主动讲三分钟自己的进展，不需要表演，只需要被看见。被看见不是出风头，是让你的工作存在。',
+    lab:'最不容易得罪人的类型，但也最容易被忘记。每学期做一次「可见的交付」——一封总结邮件就够。',
+    future:'找工作时需要补上「主动呈现」这一课。简历比嘴更重要，但嘴也不能完全不会——尤其是在面试间里。',
+    dims:[28,48,76,72]},
+
+  wanmei:{e:'🔬', n:'死磕型·完美主义', tag:'一图改三十版 / 自我返工', lv:'少数派',
+    quote:'导师说可以了，我总觉得还差一点。',
+    core:'标准是自己定的，而且只升不降。你不是被导师催着改，是被自己催着改。',
+    fea:'一个配色能调一整晚，一段话能重写八遍。产出不多，但每一份都拿得出手。代价是永远处在「还差最后一步」的疲惫里——那一步永远存在，因为你每走一步，标准就往前挪一步。',
+    scene:'图改到第十八版，师兄说「这版挺好，可以交了」。你盯着屏幕看了十秒，说「我再调一下图例的间距」。然后又是一小时。',
+    strengths:['产出质量的上限极高，很少返工','对细节有可靠的判断力，能看出别人看不出的差别','交出去的东西基本不会让导师挑出硬伤'],
+    blindspot:'完美主义在学术早期是优势，在盲审和毕业节点前会变成陷阱。没有「交出去」的东西，等于不存在。你以为在打磨，其实在拖延。',
+    advice:'给每一轮修改设上限：「改三版就交」。完成比完美更重要，尤其在有硬截止的事情上。把最后 5% 的打磨，留给有反馈之后的下一次。',
+    lab:'导师通常喜欢你，但会担心你拖。主动说一句「这版我决定交了」，让他帮你做那个断舍离的决定。',
+    future:'工作中要练习「80 分交付 + 快速迭代」。否则你会卡在第一个项目里出不来，而市场不会等你改到第三十版。',
+    dims:[80,90,64,38]},
+
+  fuxi:{e:'🧘', n:'入定·佛系型', tag:'情绪稳定 / 天塌了明天说', lv:'人气款',
+    quote:'延毕？哦。盲审？哦。先吃饭。',
+    core:'情绪稳定得像一块石头，坏消息进来只沉到底，不会溅起水花。',
+    fea:'延毕、盲审、导师已读不回，在你脸上激不起波澜。不是装出来的平静，是真的想通了。你是课题组里的定海神针，也是进度条最平的那条线——别人焦虑的时候，你在吃饭，而且吃得很香。',
+    scene:'群里有人说「盲审结果出来了，有人挂了」，其他人瞬间炸锅。你回了一句「哦，先吃饭」，然后继续吃自己那份。',
+    strengths:['极强的情绪恢复力，不被同辈压力带节奏','长期作战心态稳定，不容易 burnout','在混乱中能保持判断，不会做冲动决定'],
+    blindspot:'平静有时会滑向「不作为」。如果佛系变成对硬指标的迟钝，延毕那一年就不会只是一个「哦」能过去的——它会变成一封封要写的说明信。',
+    advice:'佛系是天赋，毕业是现实。把硬指标单独贴在桌上，摆和毕完全可以共存。你不需要变焦虑，只需要偶尔看一眼日历。',
+    lab:'组里最让人舒服的人，但注意别被当成「无所谓」的人。适度的主动，能保住你的从容。',
+    future:'心态是长跑优势。配合最低限度的进度管理，你能走得很远——很多比你焦虑的人，会先一步耗尽自己。',
+    dims:[18,14,72,60]},
+
+  shejiao:{e:'🍲', n:'组局者·社交型', tag:'论文没有 / 饭局最多', lv:'少数派',
+    quote:'师门聚餐我订位，跨组联谊我拉群。',
+    core:'论文进度一般，信息流通量全组第一。你是课题组的隐形枢纽。',
+    fea:'谁在招人、哪个导师好说话、食堂哪天有糖醋排骨，问你准没错。师门聚餐你订位，跨组联谊你拉群。人人路过你的工位都要聊两句，你带来的不只是热闹，还有消息——而且是别人不知道的消息。',
+    scene:'还没正式进组，你就已经加好了所有师兄师姐。第一次组会，你准确叫出每个人的名字；散会后十分钟，一个「资料互助群」就建好了。',
+    strengths:['信息网络广，机会往往比你先知道','资源调度能力强，能把人聚起来','团队里的粘合剂，摩擦成本极低'],
+    blindspot:'社交会吃掉大量整块时间。人脉是隐形资产，但它不会自动兑换成论文和学位。到了答辩那天，饭局不会替你说话。',
+    advice:'把约饭变成「顺便聊两句进度」的场合，让社交为科研服务，而不是反过来。约导师吃饭时聊两句论文，一点都不亏。',
+    lab:'组里的中枢节点，信息优势巨大。但别让「组织者」变成你的永久职务——它是加分项，不是主业。',
+    future:'沟通能力强在就业市场很值钱。补上硬成果之后，你会形成别人很难复制的组合优势。',
+    dims:[44,32,60,82]},
+
+  shixi:{e:'💼', n:'双线·实习型', tag:'工位即归宿 / 简历比论文厚', lv:'常见款',
+    quote:'实验室打卡，工位上班，秋招我准备好了。',
+    core:'很早就看透学术不是归宿，实习转正才是正道。你在用读研的时间，提前跑职场的那条线。',
+    fea:'两头跑，日程表精确到分钟，简历比论文厚三倍。务实到让人怀疑你到底是不是来读研的——但你心里很清楚，这个学位是就业链条里的一环，不是终点。',
+    scene:'上午在实验室跑数据，下午已经在公司开周会。晚上回到工位改毕设，顺手把白天的会议纪要整理进简历的「项目经历」那一栏。',
+    strengths:['目标清晰，行动果断，不浪费机会成本','职业化能力早早建立，比同届领先一步','双线切换的能力本身就是一种训练'],
+    blindspot:'两头作战的代价是毕设容易变成「够用就行」。最后半年导师催、公司忙、答辩逼近，三线同时告急。拿不到学位，offer 也可能飞。',
+    advice:'方向很清醒，别让毕设翻车。拿到 offer 之后把学位稳稳拿下，才算真正闭环——不然前面的那一步会变成白跑。',
+    lab:'导师眼里「心不在焉」的人。用稳定的交付证明你并没有放弃科研，哪怕只是按时交一份像样的阶段性报告。',
+    future:'务实派在就业市场领先一步。重点是守住底线成果，别让那张学位证成为整条路上唯一的短板。',
+    dims:[70,44,80,96]},
+
+  guihua:{e:'🧭', n:'导航仪·规划型', tag:'研一排到毕业 / 三线并行', lv:'稀有款',
+    quote:'申博、选调、秋招，我各留了一条路。',
+    core:'目标感拉满，每一步都算过投入产出比。你活成了自己的项目经理。',
+    fea:'研一就把三年排完，申博、选调、秋招同步推进，推荐信、简历、论文三线并行。每一步后面都挂着备选方案。你是课题组里的战略家，偶尔也像一个对着甘特图生活的怪人。',
+    scene:'开学第二周，你的表格里已经标好了节点：几月开题、几月投稿、几月实习、几月答辩。同门还在适应宿舍，你已经约好了第一封推荐信。',
+    strengths:['长线思维强，很少被突发情况彻底打乱','风险预案完备，每条路都有备份','推进复杂任务的能力远超同届'],
+    blindspot:'过度规划会让人把人生过成甘特图。计划外的收获、偶然的灵感、突然出现的人，容易被当成「偏差」被排除掉。而真正改变轨迹的，往往是偏差。',
+    advice:'允许自己有一个没有产出的周末。留 10% 的空间给意外，不会掉队，反而可能遇到比计划更好的那条路。',
+    lab:'导师眼中的「省心型」，但偶尔要表现出一点灵活。别像一台只按程序跑的机器，人会担心你没有真正的热情。',
+    future:'规划能力是稀缺的。面试时讲清楚「你为什么这样排优先级」，比罗列成果更有说服力——前者证明你在思考，后者只证明你在执行。',
+    dims:[84,50,78,90]},
+
+  fangyang:{e:'🪁', n:'风筝·放养型', tag:'导师失联 / 野蛮生长', lv:'少数派',
+    quote:'三个月没见导师，我进化成了独居生物。',
+    core:'自由 Max，方向自找，进度自扛。导师不找你，你也不找导师，双方默默认同了这段距离。',
+    fea:'自觉性强的时候，你会长成野路子高手；弱一点，就彻底飘出雷达。所有决定都是自己做的，所有后果也是自己扛的。你很少抱怨没人管，因为你早已习惯把「没人管」当作默认设定。',
+    scene:'导师出差三个月，你一个人把实验从头跑到尾。回来汇报时他问「怎么不找我」，你说「怕打扰您」。其实真正的原因是——你不习惯主动开口。',
+    strengths:['独立解决问题的能力很强，不依赖指令','自驱时产出质量高，思路不易被带偏','独处耐受度高，能扛住长期没人反馈'],
+    blindspot:'放养的前提是「有反馈」。长期不对齐，方向偏了要到最后才发现。自由是双刃剑——它给你空间，也把校准的责任全丢给你。',
+    advice:'每月主动找导师对齐一次，哪怕只是发五条进度。放养也能养出好庄稼，前提是你得偶尔回来看一眼田。',
+    lab:'导师不找你，不代表不关心。主动同步一次，能省掉后面很多误会——包括他对你「是不是不想读了」的猜测。',
+    future:'独立能力是职场加分项，但要学会在需要资源时主动开口。没人会像导师那样默默观察你，职场里不问就是没有。',
+    dims:[40,30,98,54]},
+
+  banzhuan:{e:'🧱', n:'搬砖·流水线型', tag:'手在动 / 脑已下班', lv:'常见款',
+    quote:'第 47 组重复实验，今天和昨天一模一样。',
+    core:'手在动，脑已下班。你是实验室里最沉默的基石，也是最容易被人忽略的那块砖。',
+    fea:'日复一日跑样、洗瓶子、整理数据，手最稳、话最少。产出靠体力堆，存在感靠师兄带。你从不抱怨重复，因为抱怨也不会让第 48 组自己跑完。但日子久了，人会变得和手里的活一样安静。',
+    scene:'第 47 组重复实验。你设好参数、按下运行，然后开始整理上一组的数据。整套动作熟练到不需要看屏幕，眼睛看着窗外。',
+    strengths:['执行稳定，出错率低，是团队可靠的底座','耐得住重复劳动，不浮躁','在流程化工作里效率极高'],
+    blindspot:'重复劳动最会把人磨平。手很忙，脑子却没有在积累——一年下来只留下「做过很多次」的模糊记忆，说不出方法论，也说不出为什么。',
+    advice:'每周留半天只做「属于自己的事」：读一篇真正想读的文献，或者问一句「为什么这么做」。把体力活变成方法论，你才不会被替换。',
+    lab:'别只当执行者。主动问一次「为什么」，你就从一块砖变成了工程师——同样的活，性质完全不同。',
+    future:'重复经验需要沉淀成流程能力。否则三年后你会发现，越来越年轻的人也能做同样的事，而且比你便宜。',
+    dims:[64,54,34,74]},
+
+  taohao:{e:'🫖', n:'暖壶·讨好型', tag:'秒回导师 / 月更自己', lv:'常见款',
+    quote:'「老师我马上改」——啊，我的论文还没开题。',
+    core:'消息秒回，随叫随到，关系处得极好。只是这份「好用」，常常是用自己的进度换来的。',
+    fea:'报销、报账、订会议室全揽，导师一句话立刻执行。你是组里最顺手的人，也是最容易忘记自己的人。你不是没有主见，只是习惯了先把别人的优先级放在前面——放到最后，自己的事就没位置了。',
+    scene:'晚上十一点导师问「会议室能订吗」，你立刻爬起来订好，回一句「老师您早点休息」。然后重新打开自己那份空白的开题报告，盯着光标闪了很久。',
+    strengths:['人际敏感度高，能提前感知别人需要什么','服务意识和执行力强，容易获得信任','在团队里几乎没有敌意账户'],
+    blindspot:'讨好能换资源，换不来论文。把别人的事永远排在自己前面，最后自己的指标没人替你完成。而那些被你帮过的人，也不会在答辩时替你写论文。',
+    advice:'把十分之一对别人的用心挪给自己。学会说「我明天上午处理」，天不会塌，导师也不会因此不喜欢你——他只是忘了你也会忙。',
+    lab:'导师喜欢你，但喜欢不等于会替你署名。先把自己的成果立住，再去做那个贴心的人，顺序很重要。',
+    future:'讨好型在团队里受欢迎，但职场里需要边界感。没有边界的靠谱，会被无限使用，直到你先耗尽。',
+    dims:[62,82,24,68]},
+
+  /* 隐藏款 */
+  jinli:{e:'🐉', n:'一区锦鲤·神兽型', tag:'SSR · 极稀有 / 梦中情种', lv:'SSR · 极稀有', hidden:true,
+    quote:'三年三篇一区，导师逢人便夸。',
+    core:'你不是研究牲，你是研究神。高产、优质、还自带运气——连好运都被你管理得很严。',
+    fea:'三年三篇一区，导师逢人便夸。你是课题组的平均值拉升器，也是同门又爱又恨的存在。你以为别人羡慕的是运气，其实真正拉开差距的是：你连「什么时候该停」都算得很准。',
+    scene:'同门还在为一张图改到第十八版，你已经把第三篇的返修稿发出去了。组会上导师说「大家多向她学习」，全场安静了三秒，你低头记笔记，假装没听见。',
+    strengths:['产出效率与质量双高，几乎没有短板','运气与实力叠加，关键节点总能赶上','对课题组有真实的、可量化的拉动作用'],
+    blindspot:'被神化之后，你会被默认「还能再扛一点」。神兽也是人，也会累，也有想什么都不做的周末。别让别人的期待变成你的 KPI。',
+    advice:'请收下我的膝盖。认真说——顺手带带师弟师妹，你的方法比你的成果更值钱。把经验传下去，是你从「强」走向「厉害」的那一步。',
+    lab:'你是组里的标杆，也是同门压力的来源。低调一点、正常一点，会让你走得更远，也让身边人舒服一点。',
+    future:'这种履历怎么走都稳。关键是想清楚自己要什么，而不是被「别人期待中的神」推着往前走——那条路不是你的。',
+    dims:[96,40,74,62]},
+
+  yexing:{e:'🌙', n:'凌晨三点·夜行型', tag:'隐藏作息款 / 反昼夜', lv:'隐藏副标签', hidden:true,
+    quote:'白天的我像待机，凌晨的我像超频。',
+    core:'昼伏夜出，灵感在深夜爆棚。实验室的灯和楼下的猫，是你仅有的同僚。',
+    fea:'白天的会议像噪音，凌晨的文档才真正属于你。世界安静下来之后，你的思考才开始加速。那些别人挤不出来的整块时间，你每天都能拥有四五个小时。',
+    scene:'凌晨两点四十，实验终于跑出一条干净的曲线。你盯着屏幕看了很久，没告诉任何人，只在记录本上写了一行「成了」，然后把台灯关了。',
+    strengths:['深夜整块时间带来的深度专注','不容易被打断，思路可以连续跑很久','创意工作常见的节律优势，灵感密度高'],
+    blindspot:'长期昼夜颠倒会和白天的事务系统脱节——组会、答辩、面试、导师临时电话，全都发生在白天。你不是不想参加，你是真的起不来。',
+    advice:'发文很猛，身体是革命本钱。偶尔也在白天亮一次灯，阳光不耽误出成果。至少把「必须醒着」的时段固定下来。',
+    lab:'导师发消息尽量在白天回。别让「你又在熬夜」变成他担心你的理由——一旦他开始担心，很多事会变得麻烦。',
+    future:'工作后很难继续夜行节律。趁早训练白天交付的能力，把深夜留给真正需要深度的部分，而不是所有事。',
+    dims:[72,50,88,46]},
+
+  tuixue:{e:'🚪', n:'退学预备役·彩蛋型', tag:'反向梗 / 诚实玩家', lv:'彩蛋款', hidden:true,
+    quote:'测完建议翻翻招聘软件，你或许不属于这里。',
+    core:'你点了「想退学」。这不是失败，是诚实——你终于承认了那个一直存在的念头。',
+    fea:'这个念头的出现往往不是因为懒，而是长期错配：方向不对、导师不合、或者单纯意识到自己想要的是另一件事。诚实地承认，比硬撑下去需要更大的勇气，也更早给自己在留退路。',
+    scene:'你测完这个结果，笑了一下，然后真的去翻了招聘软件。收藏夹里多了几个岗位，心里反而轻松了一点——像终于把一件压了很久的事放下了。',
+    strengths:['有勇气直面不匹配，不欺骗自己','对自己的时间有主权意识','止损是一种稀缺能力，很多人一辈子没学会'],
+    blindspot:'冲动和清醒有时候长得很像。「真的不适合」和「今天刚被导师气到」是两回事。前者需要行动，后者只需要睡一觉。',
+    advice:'退不退由你定。但先睡一觉，明天再决定。以及——退学不是失败，硬撑到把自己耗尽才是。你值得一个更合适的战场。',
+    lab:'如果决定继续，至少要换一种活法；如果决定离开，也要把这一步走得体面。把手续、成果和关系都收好，别留下烂尾。',
+    future:'研究生经历不会白费。带走的判断力、抗压能力和对自身的了解，下一站照样值钱——甚至比那张学位证更值钱。',
+    dims:[22,66,80,76]}
+};
+
+const MAIN_KEYS = Object.keys(TYPES).filter(k=>!TYPES[k].hidden);
+
+// 每题 4 个选项；k 指向主型，__ 开头为隐藏款触发标记
+const QUESTIONS = [
+ {q:'组会前一晚，你通常在？', o:[
+   {t:'把 PPT 又顺了一遍，数据换成最新的', k:'yongdongji'},
+   {t:'开始动手，反正明早也来得及', k:'jiuhuoche'},
+   {t:'翻收藏夹存了几篇「可能有用」的文献', k:'shoucangjia'},
+   {t:'点了杯奶茶，先坐一会儿再说', k:'fuxi'}]},
+ {q:'导师深夜发来一句「在吗」，你？', o:[
+   {t:'秒回「老师您说」，顺手打开电脑', k:'taohao'},
+   {t:'立刻坐起来，猜是不是又要加活', k:'yongdongji'},
+   {t:'反复琢磨措辞，凌晨两点还没睡', k:'wanmei'},
+   {t:'装睡，明早再说', k:'toumingren'}]},
+ {q:'打开 Zotero，你的真实状态是？', o:[
+   {t:'999+ 未读，收藏即学会', k:'shoucangjia'},
+   {t:'按师兄给的清单逐篇啃', k:'banzhuan'},
+   {t:'按论文章节分好类，命名规范', k:'guihua'},
+   {t:'已精读完并做了笔记，随时能讲', k:'yongdongji'}]},
+ {q:'实验第 12 次又没跑出想要的结果：', o:[
+   {t:'从头复盘每个细节，怀疑是自己手抖', k:'wanmei'},
+   {t:'收工，明天的事明天再说', k:'fuxi'},
+   {t:'面无表情，换块板子再跑一遍', k:'banzhuan'},
+   {t:'先记一笔，等 DDL 前统一补', k:'jiuhuoche'}]},
+ {q:'你的作息更像哪一种？', o:[
+   {t:'凌晨三点，实验室只剩我和楼下的猫', k:'__yexing'},
+   {t:'朝八晚十，雷打不动', k:'yongdongji'},
+   {t:'自然醒，身体是自己的', k:'fuxi'},
+   {t:'跟着实习考勤走，比谁都准点', k:'shixi'}]},
+ {q:'实验室摸鱼的那十分钟，你在？', o:[
+   {t:'群里约饭 / 刷师门八卦', k:'shejiao'},
+   {t:'改简历、投实习', k:'shixi'},
+   {t:'又存了三篇文献', k:'shoucangjia'},
+   {t:'翻申博 / 选调经验帖', k:'guihua'}]},
+ {q:'毕业论文目前进度：', o:[
+   {t:'框架有了，正文等 DDL 启动', k:'jiuhuoche'},
+   {t:'第一章改了八遍，还在改', k:'wanmei'},
+   {t:'悄悄按模板填，没人发现我', k:'toumingren'},
+   {t:'倒排到每月，进度可控', k:'guihua'}]},
+ {q:'当初为什么读研？', o:[
+   {t:'想在这条路上继续走下去', k:'yongdongji'},
+   {t:'提升就业竞争力', k:'shixi'},
+   {t:'随大流，先读着看看', k:'fuxi'},
+   {t:'想换个方向，先缓缓再说', k:'fangyang'}]},
+ {q:'导师当众说「这个思路不行」，你？', o:[
+   {t:'「老师我马上改」', k:'taohao'},
+   {t:'应着，回去按自己的做', k:'fangyang'},
+   {t:'回去复盘到凌晨，越想越睡不着', k:'wanmei'},
+   {t:'左耳进右耳出，继续低头记笔记', k:'toumingren'}]},
+ {q:'师门聚餐，你通常是？', o:[
+   {t:'订位点菜、活跃气氛全包', k:'shejiao'},
+   {t:'帮导师倒茶，最后一个走', k:'taohao'},
+   {t:'坐角落安静吃完', k:'toumingren'},
+   {t:'能不去就不去，还想回去跑数据', k:'banzhuan'}]},
+ {q:'看到同门发了一区，你的第一反应？', o:[
+   {t:'默默打开自己的实验记录', k:'yongdongji'},
+   {t:'约他吃个饭，顺便取取经', k:'shejiao'},
+   {t:'开始复盘自己差在哪，今晚又睡不着', k:'wanmei'},
+   {t:'收藏了那篇，加入 999+', k:'shoucangjia'}]},
+ {q:'你读文献的方式更像：', o:[
+   {t:'师兄划重点，我按顺序啃', k:'banzhuan'},
+   {t:'先全下下来，读不读随缘', k:'shoucangjia'},
+   {t:'逐句精读，连附录都不放过', k:'wanmei'},
+   {t:'组会听别人讲就够了', k:'shejiao'}]},
+ {q:'报销、报账、订会议室这类杂活：', o:[
+   {t:'我来我来，已是熟练工', k:'taohao'},
+   {t:'轮到我？没人通知我啊', k:'toumingren'},
+   {t:'顺手做了，反正一直在实验室', k:'banzhuan'},
+   {t:'导师没找我，我就当不存在', k:'fangyang'}]},
+ {q:'寒暑假你一般？', o:[
+   {t:'实习 / 打工，不回家', k:'shixi'},
+   {t:'留校跑数据，没人抢仪器', k:'banzhuan'},
+   {t:'彻底消失，消息不回', k:'fuxi'},
+   {t:'按计划推进那件「重要不紧急」的事', k:'guihua'}]},
+ {q:'想到「盲审」两个字：', o:[
+   {t:'已经脑补出三个 C', k:'wanmei'},
+   {t:'怕什么，自己写的自己负责', k:'fangyang'},
+   {t:'还没交，但已经想好怎么卡点补', k:'jiuhuoche'},
+   {t:'先问问导师往年都卡在哪', k:'taohao'}]},
+ {q:'你的文件夹长什么样：', o:[
+   {t:'「新建文件夹 (3)」，里面全是 PDF', k:'shoucangjia'},
+   {t:'按年月 + 项目，命名规范到强迫症', k:'guihua'},
+   {t:'只有师兄发来的那几个', k:'banzhuan'},
+   {t:'一堆「最终版 v7_这次真的最终」', k:'jiuhuoche'}]},
+ {q:'和导师意见不合时：', o:[
+   {t:'表面应着，回去按自己的做', k:'fangyang'},
+   {t:'先顺着，回头补数据再说服', k:'taohao'},
+   {t:'约个饭，边吃边聊', k:'shejiao'},
+   {t:'先放着，等 DDL 前一起摊牌', k:'jiuhuoche'}]},
+ {q:'毕业后的第一打算：', o:[
+   {t:'秋招 / 实习转正，已在进行时', k:'shixi'},
+   {t:'申博和选调，两条线都备着', k:'guihua'},
+   {t:'走一步看一步', k:'fuxi'},
+   {t:'还想把手上这个题真正做完', k:'yongdongji'}]},
+ {q:'测完这个结果，你最可能？', o:[
+   {t:'转发课题组群，全员破防', k:'shejiao'},
+   {t:'默默收藏，不声张', k:'shoucangjia'},
+   {t:'发给导师，附一句「这说的不是我」', k:'taohao'},
+   {t:'对照图鉴，想把 12 型都测一遍', k:'guihua'}]},
+ {q:'如果给研究牲颁奖，你最可能拿？', o:[
+   {t:'一区三连 · 梦中情种奖', k:'__jinli'},
+   {t:'「想退学」· 诚实玩家奖', k:'__tuixue'},
+   {t:'全勤搬砖 · 基石奖', k:'banzhuan'},
+   {t:'心态稳定 · 定海神针奖', k:'fuxi'}]}
+];
+
+/* =========================================================
+   状态 & 渲染
+   ========================================================= */
+let cur = 0;
+let picks = new Array(QUESTIONS.length).fill(null);
+let locked = false;
+let advanceTimer = null;
+let lastResult = null;
+
+const $app = () => document.getElementById('app');
+
+function home(){
+  clearAdvance();
+  cur = 0; picks.fill(null);
+  $app().innerHTML = `
+  <div class="card">
+    <div class="eyebrow">PERSONALITY ATLAS · 20 QUESTIONS</div>
+    <h1>研究牲人格图鉴</h1>
+    <div class="rule"></div>
+    <div class="sub">你是自带发电机的卷王，还是情绪稳定的定海神针？<br>20 道送命题 · 1 分钟 · 生成你的研究牲身份档案</div>
+    <div class="stat">
+      <span class="chip">12 种生存策略</span>
+      <span class="chip">3 款隐藏物种</span>
+      <span class="chip">4 维人格剖面</span>
+      <span class="chip">离线可用</span>
+    </div>
+    <button class="btn" onclick="start()">开始鉴定 →</button>
+    <div class="offline">在线即玩 · 无需安装 · 不注册、不收集任何答案<br>手机端建议用系统浏览器打开（App 内置浏览器可能显示不全）</div>
+    <div class="dis">趣味测试 · 情绪价值优先 · 非心理评估</div>
+  </div>`;
+}
+
+function start(){
+  clearAdvance();
+  cur = 0; picks.fill(null);
+  renderQ();
+}
+
+function renderQ(){
+  const Q = QUESTIONS[cur];
+  const pct = Math.round(cur / QUESTIONS.length * 100);
+  const opts = Q.o.map((o,i)=>`
+    <button class="opt ${picks[cur]===i?'sel':''}" onclick="choose(${i})">
+      <span class="dot"></span><span>${o.t}</span>
+    </button>`).join('');
+  const isLast = cur === QUESTIONS.length - 1;
+  const canNext = picks[cur] !== null;
+  $app().innerHTML = `
+  <div class="card">
+    <div class="prog-wrap">
+      <div class="prog-top"><span>鉴定进度</span><span><b>${cur+1}</b> / ${QUESTIONS.length} 题 · ${pct}%</span></div>
+      <div class="progress"><div class="bar" id="qbar" style="width:${pct}%"></div></div>
+    </div>
+    <div class="q"><span class="qno">Q${String(cur+1).padStart(2,'0')}</span>${Q.q}</div>
+    <div id="opts">${opts}</div>
+    <div class="nav">
+      ${cur>0?'<button class="btn ghost small" onclick="prev()">← 上一题</button>':''}
+      <button class="btn small ${isLast&&canNext?'ready':''}" id="nextBtn" onclick="next()">
+        ${isLast?'生成身份档案':'下一题 →'}
+      </button>
+    </div>
+    <div class="tip-line">${isLast?'选完即可生成完整解析':'选择后自动进入下一题 · 可随时回退修改'}</div>
+  </div>`;
+  requestAnimationFrame(()=>{
+    const bar = document.getElementById('qbar');
+    if(bar) bar.style.width = Math.round((cur+1)/QUESTIONS.length*100) + '%';
+  });
+}
+
+function choose(i){
+  if(locked) return;
+  picks[cur] = i;
+  document.querySelectorAll('#opts .opt').forEach((el,idx)=>el.classList.toggle('sel', idx===i));
+  const btn = document.getElementById('nextBtn');
+  const isLast = cur === QUESTIONS.length - 1;
+  if(isLast){
+    if(btn) btn.classList.add('ready');
+    return;
+  }
+  locked = true;
+  advanceTimer = setTimeout(()=>{ cur++; locked = false; advanceTimer = null; renderQ(); }, 300);
+}
+
+function clearAdvance(){
+  if(advanceTimer){ clearTimeout(advanceTimer); advanceTimer = null; }
+  locked = false;
+}
+
+function prev(){ clearAdvance(); if(cur>0){ cur--; renderQ(); } }
+
+function next(){
+  clearAdvance();
+  if(picks[cur]===null){ toast('先选一个再继续'); return; }
+  if(cur < QUESTIONS.length-1){ cur++; renderQ(); }
+  else analyzing();
+}
+
+/* ---------- 生成过场 ---------- */
+function analyzing(){
+  clearAdvance();
+  $app().innerHTML = `
+  <div class="card analyze">
+    <div class="ana-mark">DNA</div>
+    <div class="ana-t">正在提取你的研究牲 DNA…</div>
+    <div class="ana-steps">
+      <div class="ana-step s1">比对 12 种生存策略</div>
+      <div class="ana-step s2">核算卷度 / 内耗 / 独立 / 务实</div>
+      <div class="ana-step s3">生成完整人格解析</div>
+    </div>
+    <div class="progress ana-bar"><div class="bar" id="anaBar"></div></div>
+  </div>`;
+  requestAnimationFrame(()=>setTimeout(()=>{
+    const b=document.getElementById('anaBar'); if(b) b.style.width='100%';
+  },30));
+  setTimeout(calc, 1750);
+}
+
+/* ---------- 计分 ---------- */
+function calc(){
+  const score = {};
+  MAIN_KEYS.forEach(k=>score[k]=0);
+
+  const keys = picks.map((p,idx)=>QUESTIONS[idx].o[p].k);
+  const flags = {
+    yexing: keys.includes('__yexing'),
+    jinli:  keys.includes('__jinli'),
+    tuixue: keys.includes('__tuixue')
+  };
+  keys.forEach(k=>{ if(score[k] !== undefined) score[k] += 2; });
+
+  const ranked = MAIN_KEYS.slice().sort((a,b)=>score[b]-score[a]);
+  const main = ranked[0], runner = ranked[1];
+  const max = score[main];
+
+  let resultKey = main;
+  if(flags.tuixue) resultKey = 'tuixue';
+  else if(flags.jinli && ['yongdongji','wanmei','guihua'].includes(main)) resultKey = 'jinli';
+
+  const base = TYPES[resultKey].dims || TYPES[main].dims;
+  const ru = TYPES[runner].dims;
+  const dims = base.map((v,i)=>Math.max(6, Math.min(99, Math.round(v*0.82 + ru[i]*0.18))));
+  const match = Math.min(98, 82 + max);
+
+  lastResult = {key:resultKey, main, runner, dims, match, flags, score};
+  showResult(lastResult);
+}
+
+/* ---------- 结果页 ---------- */
+function showResult(r){
+  const b = TYPES[r.key];
+  const runner = TYPES[r.runner];
+  const nearJinli = r.flags.jinli && r.key !== 'jinli';
+
+  const sec = (label, body, cls='') =>
+    `<div class="an-block ${cls}"><div class="an-label">${label}</div><div class="an-text">${body}</div></div>`;
+  const strengthsHTML =
+    `<div class="an-block"><div class="an-label">你的优势</div><ul class="strengths">${b.strengths.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+
+  const dimHTML = r.dims.map((v,i)=>`
+    <div class="dim">
+      <div class="lab"><span>${DIMS[i].name}</span><b>${v}</b></div>
+      <div class="track"><div class="fill" data-v="${v}"></div></div>
+      <div class="ends"><span>${DIMS[i].lo}</span><span>${DIMS[i].hi}</span></div>
+    </div>`).join('');
+
+  const atlasHTML = MAIN_KEYS.map(k=>{
+    const t = TYPES[k];
+    return `<div class="cell ${k===r.main?'me':''}">
+      <div class="e">${t.e}</div><div class="n">${t.n.split('·')[0]}</div><div class="t">${t.lv}</div>
+    </div>`;
+  }).join('') + `
+    <div class="cell locked"><div class="e">?</div><div class="n">隐藏物种</div><div class="t">× 3 待解锁</div></div>`;
+
+  $app().innerHTML = `
+  <div class="card">
+    <div class="sharecard" id="sharecard">
+      <div class="sc-brand">研究牲鉴定所 · 身份鉴定报告</div>
+      <div class="res-head">
+        <div class="res-eyebrow">ARCHETYPE No.${String(MAIN_KEYS.indexOf(r.main)+1).padStart(2,'0')} / ${MAIN_KEYS.length}</div>
+        <div class="res-name">${b.n}</div>
+        <div class="res-tag">${b.tag}</div>
+      </div>
+      <div class="quote">「${b.quote}」</div>
+      <div class="sc-no">No.${String(MAIN_KEYS.indexOf(r.main)+1).padStart(2,'0')} / 12 型生存图鉴 · 匹配度 ${r.match}%</div>
+    </div>
+    <div class="meta-row">
+      <div class="meta"><div class="k">稀有度</div><div class="v">${b.lv}</div></div>
+      <div class="meta"><div class="k">匹配度</div><div class="v">${r.match}%</div></div>
+      <div class="meta"><div class="k">图鉴编号</div><div class="v">No.${String(MAIN_KEYS.indexOf(r.main)+1).padStart(2,'0')}</div></div>
+    </div>
+
+    <div class="analysis">
+      ${sec('核心画像', b.core, 'highlight')}
+      ${sec('行为特征', b.fea)}
+      ${sec('典型场景', b.scene)}
+      ${strengthsHTML}
+      ${sec('容易踩的坑', b.blindspot)}
+      ${sec('生存建议', b.advice)}
+      ${sec('课题组生存法则', b.lab)}
+      ${sec('毕业之后', b.future)}
+    </div>
+
+    <div class="dims-block">
+      <div class="dims-title">四维人格剖面</div>
+      ${dimHTML}
+    </div>
+
+    <div class="runner">隐藏面 · 如果哪天换了种活法，你大概率会变成 <b>${runner.n}</b>（${runner.tag}）。</div>
+    ${r.flags.yexing?`<div class="extra">隐藏副标签已解锁 · 你还是 <b>凌晨三点·夜行型</b>。白天的你像待机，凌晨的你像超频，记得偶尔也见见太阳。</div>`:''}
+    ${nearJinli?`<div class="extra">你和 <b>一区锦鲤</b> 擦肩而过——再卷一篇，说不定就是它。</div>`:''}
+    ${r.key==='jinli'?`<div class="extra">SSR 隐藏款触发成功，恭喜解锁全图鉴最稀有的那一只。</div>`:''}
+
+    <div class="share-tip">
+      <div class="st-t">晒图小提示</div>
+      <div class="st-c">截上面这张「身份鉴定报告」发笔记，带话题 <b>#研究牲人格测试</b> <b>#研究生日常</b>，看看同门都测出了哪一款。</div>
+    </div>
+    <button class="btn" onclick="copyResult()">复制鉴定文案</button>
+    <div class="nav">
+      <button class="btn ghost small" onclick="home()">重新测一次</button>
+      <button class="btn small" onclick="toggleAtlas()">查看全部图鉴</button>
+    </div>
+    <div class="atlas" id="atlas">
+      <h3>研究牲生存图鉴 · 12 主型 + 隐藏物种</h3>
+      <div class="grid">${atlasHTML}</div>
+      <div class="tip-line">高亮的就是你这一款，其余 11 型等你慢慢收集</div>
+    </div>
+  </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+  requestAnimationFrame(()=>setTimeout(()=>{
+    document.querySelectorAll('.dim .fill').forEach(el=>{ el.style.width = el.dataset.v + '%'; });
+  },120));
+}
+
+function toggleAtlas(){
+  const el = document.getElementById('atlas');
+  if(el) el.classList.toggle('open');
+}
+
+function copyResult(){
+  if(!lastResult) return;
+  const b = TYPES[lastResult.key];
+  const text = `研究牲人格测试｜我的鉴定结果\n${b.e} ${b.n}（${b.tag}）\n匹配度 ${lastResult.match}% · ${b.lv}\n「${b.quote}」\n${b.core}\n四维：卷度${lastResult.dims[0]} / 内耗${lastResult.dims[1]} / 独立${lastResult.dims[2]} / 务实${lastResult.dims[3]}\n#研究牲人格测试 #研究生日常 #实验室生存图鉴\n（趣味娱乐向 · 非心理评估）`;
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('鉴定文案已复制'); }
+    catch(e){ toast('复制失败，请长按结果页截图'); }
+    document.body.removeChild(ta);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>toast('鉴定文案已复制')).catch(fallback);
+  } else fallback();
+}
+
+let toastTimer = null;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+
+home();
+</script>
+</body>
+</html>
