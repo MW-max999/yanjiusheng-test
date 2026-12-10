@@ -78,6 +78,16 @@
   .btn.ready{background:var(--accent-d)}
   .dis{font-size:11px;color:var(--faint);text-align:center;margin-top:15px;line-height:1.9;letter-spacing:.4px}
 
+  /* 访问码门禁 */
+  .gate{border-top:1px solid var(--line);margin-top:24px;padding-top:22px}
+  .gate-label{font-size:10.5px;color:var(--gold);letter-spacing:2.4px;font-weight:700;text-align:center;margin-bottom:14px}
+  .gate-input{display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;
+    padding:13px 14px;font-size:20px;text-align:center;letter-spacing:10px;text-indent:10px;
+    font-family:inherit;color:var(--accent);background:#fafaf8;outline:none;transition:border-color .18s}
+  .gate-input:focus{border-color:var(--accent)}
+  .gate-input::placeholder{font-size:13px;letter-spacing:1px;color:var(--faint);text-indent:0}
+  .gate-err{color:#a34b3f;font-size:11.5px;text-align:center;min-height:18px;margin-top:9px;letter-spacing:.4px}
+
   /* 进度 */
   .prog-wrap{margin:0 0 22px}
   .prog-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;
@@ -530,11 +540,17 @@ let locked = false;
 let advanceTimer = null;
 let lastResult = null;
 
+// 访问码门禁：验证通过后本机记住，刷新 / 重开不再要求
+const ACCESS_CODE = '0316';
+const GATE_KEY = 'yanjiusheng_gate_ok';
+function gateOK(){ try{ return localStorage.getItem(GATE_KEY) === '1'; }catch(e){ return false; } }
+
 const $app = () => document.getElementById('app');
 
 function home(){
   clearAdvance();
   cur = 0; picks.fill(null);
+  const ok = gateOK();
   $app().innerHTML = `
   <div class="card">
     <div class="eyebrow">PERSONALITY ATLAS · 20 QUESTIONS</div>
@@ -547,13 +563,41 @@ function home(){
       <span class="chip">4 维人格剖面</span>
       <span class="chip">离线可用</span>
     </div>
-    <button class="btn" onclick="start()">开始鉴定 →</button>
-    <div class="offline">在线即玩 · 无需安装 · 不注册、不收集任何答案<br>手机端建议用系统浏览器打开（App 内置浏览器可能显示不全）</div>
+    ${ok ? `
+    <button class="btn" onclick="start()">开始鉴定 →</button>` : `
+    <div class="gate">
+      <div class="gate-label">ACCESS CODE · 访问码</div>
+      <input id="gateInput" class="gate-input" type="text" inputmode="numeric" maxlength="4"
+        placeholder="请输入访问码" autocomplete="off" aria-label="访问码">
+      <div class="gate-err" id="gateErr"></div>
+      <button class="btn" onclick="verifyGate()">验证并进入 →</button>
+    </div>`}
+    <div class="offline">在线即玩 · 无需安装 · 先验证访问码 · 不收集任何答案<br>手机端建议用系统浏览器打开（App 内置浏览器可能显示不全）</div>
     <div class="dis">趣味测试 · 情绪价值优先 · 非心理评估</div>
   </div>`;
+  if(!ok) setTimeout(()=>{
+    const el = document.getElementById('gateInput');
+    if(!el) return;
+    el.focus();
+    el.addEventListener('keydown', e=>{ if(e.key === 'Enter') verifyGate(); });
+  }, 0);
+}
+
+function verifyGate(){
+  const el = document.getElementById('gateInput');
+  const v = (el && el.value || '').trim();
+  if(v === ACCESS_CODE){
+    try{ localStorage.setItem(GATE_KEY, '1'); }catch(e){}
+    home();
+    return;
+  }
+  const err = document.getElementById('gateErr');
+  if(err) err.textContent = '访问码不正确，请重新输入';
+  if(el){ el.value = ''; el.focus(); }
 }
 
 function start(){
+  if(!gateOK()){ home(); return; }
   clearAdvance();
   cur = 0; picks.fill(null);
   renderQ();
